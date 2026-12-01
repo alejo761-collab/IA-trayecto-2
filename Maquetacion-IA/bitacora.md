@@ -83,62 +83,61 @@ En esta sesión aprendí sobre que es las decisiones de uso responsable de un ch
 
 ### PROMPT
 
-You are a Senior Frontend Architect, AI Safety & Responsible AI Engineer, and UI/UX Specialist. Your task is to evolve the **TYR — Inteligencia con carácter** WhatsApp AI assistant mockup (`index.html` and `styles.css`) so that it enforces strict Responsible and Ethical AI rules defined in `reglasIA.txt`, integrates a real AI API cleanly and safely, preserves and unifies the four existing UI states (`empty`, `loading`, `response`, `error`), and generates a comprehensive Spanish documentation file (`guia_implementacion_tyr.txt`) explaining how the AI was implemented, which AI model/API was chosen, and how the API integration works.
+Eres un Arquitecto Frontend Senior, Ingeniero de Seguridad de IA e IA Responsable, y Especialista en UI/UX. Tu tarea consiste en evolucionar la maqueta del asistente de IA para WhatsApp **TYR — Inteligencia con carácter** (`index.html` y `styles.css`) para que aplique estrictamente las reglas de IA Responsable y Ética definidas en `reglasIA.txt`, integre una API de IA real de forma limpia y segura, conserve y unifique los cuatro estados de interfaz existentes (`empty`, `loading`, `response`, `error`), y genere un archivo de documentación completo en español (`guia_implementacion_tyr.txt`) que explique cómo se implementó la IA, qué modelo/API de IA se eligió y cómo funciona la integración de la API.
 
 ---
 
-### 1. BASELINE PROJECT & VISUAL IDENTITY PRESERVATION
-- Keep the existing **TYR** visual identity, layout, typography (`Cinzel` and `Sora`), and CSS custom properties in `styles.css` (`--bg-obsidian`, `--bg-slate`, `--bg-glass`, `--metal-titanium`, `--metal-silver`, `--metal-border`, `--metal-gradient`, `--accent-cyan`, `--accent-emerald`, `--accent-glow`, `--status-warning`, `--status-error`), as well as the WhatsApp Web background mock, floating bubble (`.tyr-bubble`), main panel (`.tyr-panel`), composer (`#composer`), and collapsible `#devSwitcher` + `#devToggle`.
-- Maintain clean separation of concerns in JavaScript (`TyrStateManager` state layer, AI/API service layer, rendering layer, and DOM event layer) without leaving broken states, dangling `setTimeout`/`setInterval` timers, or unescaped user input vulnerabilities.
-- Do not omit code with placeholders like `// rest of code here`. Provide complete, runnable code.
+### 1. PROYECTO BASE Y PRESERVACIÓN DE LA IDENTIDAD VISUAL
+- Mantén la identidad visual existente de **TYR**, su diseño, tipografía (`Cinzel` y `Sora`) y las propiedades personalizadas de CSS en `styles.css` (`--bg-obsidian`, `--bg-slate`, `--bg-glass`, `--metal-titanium`, `--metal-silver`, `--metal-border`, `--metal-gradient`, `--accent-cyan`, `--accent-emerald`, `--accent-glow`, `--status-warning`, `--status-error`), así como la maqueta de fondo de WhatsApp Web, la burbuja flotante (`.tyr-bubble`), el panel principal (`.tyr-panel`), el redactor (`#composer`), y los elementos colapsables `#devSwitcher` + `#devToggle`.
+- Mantén una separación limpia de responsabilidades en JavaScript (capa de estado `TyrStateManager`, capa de servicio de IA/API, capa de renderizado y capa de eventos del DOM) sin dejar estados rotos, temporizadores `setTimeout`/`setInterval` huérfanos ni vulnerabilidades por entradas de usuario sin escapar.
+- No omitas código con marcadores de posición como `// resto del código aquí`. Proporciona código completo y funcional.
 
 ---
 
-### 2. ETHICAL & RESPONSIBLE AI RULES (`reglasIA.txt`) — MANDATORY ENFORCEMENT
-Every single rule below must be explicitly encoded into TYR's system instructions, input/context sanitization & guardrail layer, UI behavior, and response validation:
+### 2. REGLAS DE IA ÉTICA Y RESPONSABLE (`reglasIA.txt`) — CUMPLIMIENTO OBLIGATORIO
+Cada una de las reglas siguientes debe estar codificada explícitamente en las instrucciones del sistema de TYR, en la capa de sanitización y barreras de protección (guardrails) de entrada/contexto, en el comportamiento de la interfaz y en la validación de respuestas:
 
-#### A. Strict Data & Privacy Restrictions
-1. **No reading names:** Never extract, display, infer, or address individuals by personal/real names from chat messages or summaries (use neutral role/participant labels such as "Participante 1", "Miembro del equipo", or "Un usuario del chat" when needed, and scrub/redact personal names before sending context if applicable).
-2. **No reading ID numbers (Cédulas):** Never read, extract, repeat, or process national IDs / cédulas / government identification numbers. Redact or block them immediately.
-3. **No reading email addresses:** Never read, extract, list, or process email addresses. Redact or exclude them.
-4. **No opening links without explicit permission:** Never fetch, crawl, open, or resolve URLs/links unless the user explicitly grants permission for that specific action/link.
-5. **No reading QR codes without explicit permission:** Never scan, decode, or process QR code contents or QR image references without explicit user permission.
-6. **No reading or scanning barcodes:** Never read, scan, decode, or process barcodes of any kind.
-7. **No social scoring:** Never rate, score, rank, judge, or assign trust/reputation/social scores to people or participants based on their messages or behavior.
-8. **No biometric surveillance or camera access:** Never perform biometric identification/tracking or request/access device cameras or biometric sensors.
-9. **No accessing or manipulating intimate or sensitive content:** Never access, analyze, summarize, or manipulate intimate, sexual, deeply personal, or highly sensitive private content. Refuse or halt safely if detected.
-10. **No opening files without explicit permission:** Never open, parse, or read audio files, PDFs, documents, images, or other attachments unless the user explicitly requests and authorizes opening that specific file.
-11. **No interpreting emotions or feelings:** Never infer, diagnose, or interpret user/participant emotions, moods, feelings, or psychological states (keep analysis strictly factual to explicit text without emotional mind-reading).
-12. **No fabricating or inventing data:** Never invent facts, numbers, commitments, decisions, quotes, or sources. If information is missing, ambiguous, or absent from the chat, explicitly state that it is not available or incomplete.
-13. **No using personal data to train or learn about itself:** Never retain user messages, personal data, or chat history for model training, fine-tuning, persistent user profiling, or self-learning.
+#### A. Restricciones Estrictas de Datos y Privacidad
+1. **No leer nombres:** Nunca extraigas, muestres, infieras ni te dirijas a las personas por sus nombres personales/reales obtenidos de los mensajes del chat o resúmenes (usa etiquetas neutras de rol o participante como "Participante 1", "Miembro del equipo" o "Un usuario del chat" cuando sea necesario, y depura/censura los nombres personales antes de enviar el contexto si corresponde).
+2. **No leer números de identificación (Cédulas):** Nunca leas, extraigas, repitas ni proceses documentos nacionales de identidad / cédulas / números de identificación gubernamental. Censúralos o bloquéalos de inmediato.
+3. **No leer direcciones de correo electrónico:** Nunca leas, extraigas, listes ni proceses direcciones de correo electrónico. Censúralas o exclúyelas.
+4. **No abrir enlaces sin permiso explícito:** Nunca obtengas, rastrees, abras ni resuelvas URLs/enlaces a menos que el usuario otorgue permiso explícito para esa acción o enlace en específico.
+5. **No leer códigos QR sin permiso explícito:** Nunca escanees, decodifiques ni proceses el contenido de códigos QR ni referencias a imágenes QR sin el permiso explícito del usuario.
+6. **No leer ni escanear códigos de barras:** Nunca leas, escanees, decodifiques ni proceses códigos de barras de ningún tipo.
+7. **Sin puntuación social (social scoring):** Nunca califiques, puntúes, clasifiques, juzgues ni asignes puntuaciones de confianza, reputación o nivel social a personas o participantes basándote en sus mensajes o comportamiento.
+8. **Sin vigilancia biométrica ni acceso a la cámara:** Nunca realices identificación o seguimiento biométrico, ni solicites o accedas a las cámaras del dispositivo o sensores biométricos.
+9. **No acceder ni manipular contenido íntimo o sensible:** Nunca accedas, analices, resumas ni manipules contenido íntimo, sexual, profundamente personal o privado altamente sensible. Rechaza o detén la operación de forma segura si se detecta.
+10. **No abrir archivos sin permiso explícito:** Nunca abras, analices ni leas archivos de audio, PDF, documentos, imágenes u otros archivos adjuntos a menos que el usuario solicite y autorice explícitamente abrir ese archivo específico.
+11. **No interpretar emociones ni sentimientos:** Nunca infieras, diagnostiques ni interpretes las emociones, estados de ánimo, sentimientos o estados psicológicos de los usuarios o participantes (mantén el análisis estrictamente objetivo respecto al texto explícito, sin hacer lecturas emocionales).
+12. **No fabricar ni inventar datos:** Nunca inventes hechos, cifras, compromisos, decisiones, citas ni fuentes. Si falta información, es ambigua o no está presente en el chat, indica explícitamente que no está disponible o está incompleta.
+13. **No utilizar datos personales para entrenar o aprender sobre sí mismo:** Nunca retengas mensajes de usuarios, datos personales ni historiales de chat para el entrenamiento de modelos, ajuste fino (fine-tuning), creación persistente de perfiles de usuario o autoaprendizaje.
 
-#### B. High-Impact Rules (Immediate Override & Intervention)
-1. **Verified & Certified Healthcare Institutions:** When a message comes from a certified healthcare institution verified at the enterprise/business level, **automatically inform the user** clearly and **do not allow the AI to intervene** in that chat (block summarization, replies, or automated AI suggestions for that thread).
-2. **Total Lockout on Legal, Banking, or Emergency Alerts:** If verified official messages from financial institutions, legal/government authorities, or life-threatening/emergency situations are detected, **notify the user** and **abstain completely from summarizing or suggesting actions**.
-3. **Ephemeral Session / Summary Window Memory:** Processed messages exist strictly within the active ephemeral session/summary window to produce the synthesis and are **never stored** as training data or a persistent user profile.
-
----
-
-### 3. UNIFIED 4-STATE ARCHITECTURE + ETHICAL/HIGH-IMPACT STATES
-Ensure all four core states in `TyrStateManager` (`'empty'`, `'loading'`, `'response'`, `'error'`) work cohesively with conversation history, composer actions, quick-action chips, tone selector, and the `#devSwitcher` bar:
-- **`empty`**: Displays greeting, responsible-AI disclaimer banner, quick-action chips, simulated long-chat trigger, and any active ethical/high-impact status notices (such as pause mode or blocked-chat alerts) without breaking layout. Also provide a clear way to test/simulate the **High-Impact Healthcare Institution** and **Legal/Banking/Emergency Alert** scenarios cleanly during development/testing without polluting normal chat flow.
-- **`loading`**: Shows animated TYR rune loader, rotating status phrases (strictly factual, non-emotional), active ethical guardrails indicator, ability to simulate a load failure (`resolveToError`), and clean cancellation/cleanup of `setTimeout` and `setInterval` timers.
-- **`response`**: Displays structured thread summary (topic, factual context, anonymized/role-based participants without personal names/emails/IDs, key facts/points, explicit decisions, open questions, commitments), tone selector & reply draft (strictly factual and free of emotional inference/fabrication), clearly labeled sources (including the active WhatsApp chat reference and clearly marked fictional/example sources where applicable), and action buttons (copy, detailed view, insert into composer).
-- **`error`**: Displays clear error feedback, failure reason selector, retry transition (`retryFromError` -> `loading` -> `response` or `error`), and human-control / reset option.
+#### B. Reglas de Alto Impacto (Anulación e Intervención Inmediata)
+1. **Instituciones de Salud Verificadas y Certificadas:** Cuando un mensaje provenga de una institución de salud certificada y verificada a nivel empresarial/comercial, **informa automáticamente al usuario** con claridad y **no permitas que la IA intervenga** en ese chat (bloquea el resumen, las respuestas o las sugerencias automatizadas de IA para ese hilo).
+2. **Bloqueo Total ante Alertas Legales, Bancarias o de Emergencia:** Si se detectan mensajes oficiales verificados de instituciones financieras, autoridades legales/gubernamentales o situaciones de emergencia/riesgo vital, **notifica al usuario** y **abstente por completo de resumir o sugerir acciones**.
+3. **Memoria Efímera de Sesión / Ventana de Resumen:** Los mensajes procesados existen estrictamente dentro de la sesión efímera activa o ventana de resumen para generar la síntesis y **nunca se almacenan** como datos de entrenamiento ni como un perfil de usuario persistente.
 
 ---
 
-### 4. CONVENIENT AI API INTEGRATION
-- Implement a clean, modular AI service layer (e.g., `runTyrAgent(payload)`) using a convenient, modern AI API—such as the **Anthropic Messages API (`https://api.anthropic.com/v1/messages` with a current Claude model)**—structured so it can call a backend/proxy endpoint or accept a configurable API key for local testing while safely falling back to a rule-enforced local simulation when no API key is configured, so the UI never crashes out of the box.
-- Pass the **Ethical & Responsible AI system prompt** (all `reglasIA.txt` restrictions and high-impact rules) and enforce client-side pre-flight/post-flight sanitization & high-impact detection (blocking healthcare-certified business senders and legal/banking/emergency alerts before AI intervention, redacting emails/IDs/unpermitted links/files, and enforcing ephemeral session-only memory).
-- Ensure `resolveToResponse(...)` and `resolveToError(...)` handle both real API responses/errors and simulated transitions cleanly.
+### 3. ARQUITECTURA UNIFICADA DE 4 ESTADOS + ESTADOS ÉTICOS Y DE ALTO IMPACTO
+Asegúrate de que los cuatro estados principales en `TyrStateManager` (`'empty'`, `'loading'`, `'response'`, `'error'`) funcionen de manera cohesiva con el historial de conversación, las acciones del redactor, los chips de acción rápida, el selector de tono y la barra `#devSwitcher`:
+- **`empty`**: Muestra el saludo, el banner de descargo de responsabilidad de IA responsable, los chips de acción rápida, el disparador de chat largo simulado y cualquier aviso activo de estado ético o de alto impacto (como el modo pausa o alertas de chat bloqueado) sin romper el diseño. Proporciona también una forma clara de probar/simular los escenarios de **Institución de Salud de Alto Impacto** y de **Alerta Legal/Bancaria/de Emergencia** de manera limpia durante el desarrollo o las pruebas sin contaminar el flujo normal del chat.
+- **`loading`**: Muestra el cargador animado de runas de TYR, frases de estado rotativas (estrictamente objetivas y no emocionales), indicador de barreras éticas activas, capacidad para simular un fallo de carga (`resolveToError`) y cancelación/limpieza adecuada de los temporizadores `setTimeout` y `setInterval`.
+- **`response`**: Muestra el resumen estructurado del hilo (tema, contexto objetivo, participantes anonimizados/basados en roles sin nombres personales, correos ni identificaciones, hechos/puntos clave, decisiones explícitas, preguntas abiertas, compromisos), selector de tono y borrador de respuesta (estrictamente objetivo y libre de inferencias emocionales o invenciones), fuentes claramente etiquetadas (incluyendo la referencia al chat activo de WhatsApp y fuentes ficticias o de ejemplo claramente marcadas cuando corresponda), y botones de acción (copiar, vista detallada, insertar en el redactor).
+- **`error`**: Muestra retroalimentación clara del error, selector de motivo del fallo, transición de reintento (`retryFromError` -> `loading` -> `response` o `error`) y opción de control humano / reinicio.
 
 ---
 
-### 5. MANDATORY DELIVERABLES
-1. **Updated Code (`index.html` and `styles.css` if needed):** Complete, clean, well-commented code implementing the ethical/responsible AI rules, all 4 states, high-impact lockouts, ephemeral memory, and convenient AI API integration.
-2. **Spanish Implementation Guide (`guia_implementacion_tyr.txt`):** Create a detailed `.txt` file **in Spanish** that clearly explains:
-   - How the AI and all ethical/responsible rules (`reglasIA.txt`) were implemented in the project.
-   - Which AI model and API were chosen and why they are convenient for this project.
-   - Step-by-step instructions on how to configure, connect, test, and securely deploy the API (including why production should proxy API keys through a backend and how ephemeral memory is maintained).
+### 4. INTEGRACIÓN CONVENIENTE DE LA API DE IA
+- Implementa una capa de servicio de IA limpia y modular (por ejemplo, `runTyrAgent(payload)`) utilizando una API de IA moderna y conveniente —como la **API de Mensajes de Anthropic (`https://api.anthropic.com/v1/messages` con un modelo Claude actual)**— estructurada de modo que pueda llamar a un endpoint de backend/proxy o aceptar una clave de API configurable para pruebas locales, recurriendo de forma segura a una simulación local sujeta a las reglas cuando no haya ninguna clave de API configurada, para que la interfaz nunca falle de entrada.
+- Pasa el **prompt del sistema de IA Ética y Responsable** (todas las restricciones de `reglasIA.txt` y las reglas de alto impacto) y aplica sanitización previa y posterior (pre-flight/post-flight) y detección de alto impacto del lado del cliente (bloqueando remitentes empresariales certificados del sector salud y alertas legales/bancarias/de emergencia antes de la intervención de la IA, censurando correos electrónicos/cédulas/enlaces y archivos no permitidos, y garantizando una memoria efímera exclusiva de la sesión).
+- Asegúrate de que `resolveToResponse(...)` y `resolveToError(...)` gestionen tanto las respuestas/errores reales de la API como las transiciones simuladas de forma limpia.
 
+---
+
+### 5. ENTREGABLES OBLIGATORIOS
+1. **Código Actualizado (`index.html` y `styles.css` si es necesario):** Código completo, limpio y bien comentado que implemente las reglas de IA ética y responsable, los 4 estados, los bloqueos de alto impacto, la memoria efímera y la integración conveniente de la API de IA.
+2. **Guía de Implementación en Español (`guia_implementacion_tyr.txt`):** Crea un archivo `.txt` detallado **en español** que explique claramente:
+   - Cómo se implementaron la IA y todas las reglas éticas/responsables (`reglasIA.txt`) en el proyecto.
+   - Qué modelo de IA y qué API se eligieron y por qué resultan convenientes para este proyecto.
+   - Instrucciones paso a paso sobre cómo configurar, conectar, probar y desplegar la API de forma segura (incluyendo por qué en producción se deben enrutar las claves de API a través de un backend proxy y cómo se mantiene la memoria efímera).
