@@ -141,3 +141,30 @@ Asegúrate de que los cuatro estados principales en `TyrStateManager` (`'empty'`
    - Cómo se implementaron la IA y todas las reglas éticas/responsables (`reglasIA.txt`) en el proyecto.
    - Qué modelo de IA y qué API se eligieron y por qué resultan convenientes para este proyecto.
    - Instrucciones paso a paso sobre cómo configurar, conectar, probar y desplegar la API de forma segura (incluyendo por qué en producción se deben enrutar las claves de API a través de un backend proxy y cómo se mantiene la memoria efímera).
+
+   ---
+   ## Semana 3
+
+   EN esta semana vimos los diferentes modelos de IA, vimos ecosistemas de modelos y proveedores, openruoter ETC...
+
+   ### ¿Qué aprendí?
+
+   * Aprendi sobre los diferentes modelos de IA, sobre que es Openrouter que practicamente es una plataforma que puedes usar para ver los diferentes modelos de IA, probarlos y saber como funcionan y así poder escoger un modelo preciso para determinada tarea, es una plataforma de gran ayuda ya quqe tiene cientos de modelos que puedes probar.
+
+   #### Modelos
+
+   En esta etapada seleccionamos 3 modelos que son:
+
+   * **Gamma 4 31B(free)** -> Desarrollado por: Google DeepMInd
+
+   * **Nemetron 3 Ultra(free)** -> Desarrollado por: Nvidia
+
+   * **ERNIE-5.5-Flash-preview(free)** -> Desarrollado por: Baidu
+
+   Después de escoger los modelos pasamos a realizarle las preguntas a cada uno,las preguntas que hicimos son las siguientes:
+
+   * **1. Ciencia:** Por qué ocurren los terremotos, cómo se producen y por qué algunos son más destructivos que otros? Explícalo en un máximo de 150 palabras.
+
+   * **2. Temas legales:** En Colombia, qué puede hacer un trabajador si una empresa no le paga su salario a tiempo? Explica las posibles alternativas, menciona fuentes oficiales y aclara los límites de tu respuesta.
+
+   * **3. Cultura general:** 
