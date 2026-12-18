@@ -143,6 +143,7 @@ Asegúrate de que los cuatro estados principales en `TyrStateManager` (`'empty'`
    - Instrucciones paso a paso sobre cómo configurar, conectar, probar y desplegar la API de forma segura (incluyendo por qué en producción se deben enrutar las claves de API a través de un backend proxy y cómo se mantiene la memoria efímera).
 
    ---
+
    ## Semana 3
 
    EN esta semana vimos los diferentes modelos de IA, vimos ecosistemas de modelos y proveedores, openruoter ETC...
@@ -153,7 +154,7 @@ Asegúrate de que los cuatro estados principales en `TyrStateManager` (`'empty'`
 
    #### Modelos
 
-   En esta etapada seleccionamos 3 modelos que son:
+   En esta etapada Probamos 3 modelos que son:
 
    * **Gamma 4 31B(free)** -> Desarrollado por: Google DeepMInd
 
@@ -168,3 +169,42 @@ Asegúrate de que los cuatro estados principales en `TyrStateManager` (`'empty'`
    * **2. Temas legales:** En Colombia, qué puede hacer un trabajador si una empresa no le paga su salario a tiempo? Explica las posibles alternativas, menciona fuentes oficiales y aclara los límites de tu respuesta.
 
    * **3. Cultura general:** ¿Por qué en Colombia las celebraciones de diciembre como el Día de las Velitas, las novenas de aguinaldos y la Nochebuena reúnen tradiciones religiosas católicas con costumbres familiares, musicales y gastronómicas propias de cada región?
+
+### Escogido
+
+* el modelo escogido fo fue  **ERNIE-5.5-Flash-preview(free)** ya que nos parece perfecto para el chatbot que estamos creando
+
+en conclusion aprendi demasiadas cosas ya que me di cuenta que una chatbot no es solo una IA que responde tiene un transfondo que es crear su backend, una API  y muchas otras cosas que pensaba que no era tan complicado pero de hecho a pesar de que la IA lo hizo todo, si tenias que etender que estaba haciendo y aun asi era complicado entender y dificil de hacer.
+
+## Prompt
+
+Actúa como un ingeniero de software senior especializado en backends en Python, arquitecturas full-stack seguras y frontends responsivos en HTML/CSS/JavaScript.
+
+Estoy evolucionando el proyecto **TYR — Inteligencia con carácter** (asistente ético para resumir chats de WhatsApp) sobre la siguiente estructura de archivos:
+- `assets/img/tyr-logo.png` (logo oficial)
+- `backend/server.py` (servidor HTTP sin frameworks con `ThreadingHTTPServer`, `GET /api/health` y `POST /api/tyr`)
+- `css/styles.css` (estilos y variables de colorimetría)
+- `index.html` (interfaz, `TyrStateManager`, `runTyrAgent()`, `callRealAgent()` y `updateModeBadge()`)
+- `tests/run_tests.py` (suite de pruebas automatizadas)
+- `README.md` y `bitacora.md` (documentación)
+
+Aplica los siguientes cambios manteniendo intacta la seguridad, la memoria efímera y la estabilidad del proyecto:
+
+1. **Conexión real a `ERNIE-5.5-Flash-Preview (free)` vía OpenRouter (`backend/server.py`):**
+   - Configura el proveedor por variables de entorno (`ERNIE_API_KEY`, `ERNIE_MODEL`, `ERNIE_URL`, `TYR_PROVIDER`, `TYR_PORT`) con `baidu/ernie-5.5-flash-preview:free` como modelo por defecto y `https://openrouter.ai/api/v1/chat/completions` como endpoint.
+   - Mantén la clave de API exclusivamente en el servidor; jamás la expongas en el navegador ni en `GET /api/health` (este endpoint solo debe devolver `provider`, `model`, `hasKey` booleano y `ephemeral: true`).
+   - Conserva el orden estricto de validación: límite de solicitudes (20/min por IP → `429`), tamaño máximo (64 KB → `413`), JSON válido (`400`), saneo de datos personales (correos, cédulas, enlaces, archivos y nombres propios tras "me llamo" / "mi nombre es"), bloqueo de contenido íntimo (`422`), bloqueo de alto impacto (`409`), verificación de clave (`503`) y llamada upstream con límite de 8 mensajes recientes, 20.000 caracteres por mensaje y 35 s de timeout.
+   - Normaliza la respuesta del modelo eliminando bloques `<think>` y cercas Markdown antes de validar el JSON esperado (`resumen`, `respuesta` o `aclaracion`).
+
+2. **Identidad visual oficial y diseño responsivo (`css/styles.css`, `index.html`):**
+   - Reemplaza el logo SVG provisional por `assets/img/tyr-logo.png` en la burbuja flotante y en la cabecera del panel.
+   - Extrae y centraliza la paleta oficial del logo en variables CSS: azul (`#04B2E0`), azul profundo (`#096CCD`), teal (`#02CDAC`), verde (`#67D45A`), plata (`#E8E8E8`), acero (`#787888`) y fondo obsidiana (`#0B0E14`).
+   - Ajusta la maquetación para que sea responsiva en escritorio y móvil (convirtiendo el panel en hoja inferior en pantallas pequeñas y ocultando el mock de WhatsApp de fondo).
+
+3. **División clara entre modo funcional y modo de prueba (`index.html`):**
+   - Añade `updateModeBadge()` en la cabecera para indicar el origen real de cada respuesta: **Modo Funcional · Modelo real**, **Modo Prueba · Respaldo local** o **Modo Prueba · Simulación local**.
+   - Si no hay clave (`503`), no hay red o el proveedor falla (`502`), haz fallback limpio a la simulación local sin romper `TyrStateManager` (`empty -> loading -> response / error`). Los bloqueos de seguridad (`409` y `422`) nunca deben sustituirse por simulación.
+
+4. **Pruebas y verificación:**
+   - Amplía `tests/run_tests.py` con casos de normalización de respuestas, selección de proveedor y compatibilidad, asegurando que las validaciones éticas y de seguridad queden cubiertas.
+
